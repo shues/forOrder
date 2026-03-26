@@ -1,0 +1,8 @@
+.link{
+    text-decoration: underline;
+    color: var(--second-color);
+}
+
+.link_disabled{
+    color: var(--disabled-color);
+}

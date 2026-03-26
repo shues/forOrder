@@ -1,0 +1,14 @@
+.menu__category{
+    /* background-color: aqua; */
+    margin-bottom: 10px;
+    /* border-bottom: 2px solid var(--second-background); */
+}
+
+.menu__category-name{
+    color: var(--main-color);
+    display: flex;
+    /* justify-content: center; */
+    font-size: 25px;
+    font-weight: 600;
+    margin-top: 20px;
+}
