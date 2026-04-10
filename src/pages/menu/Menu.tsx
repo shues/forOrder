@@ -11,6 +11,8 @@ import { getTotalOrdersValues } from "../../service";
 
 const Menu: React.FC<IMenu> = () => {
 
+    const [currentPlate, setCurrentPlate] = React.useState<number>(0);
+
     const context = React.useContext(AppContext);
     if (context === undefined) {
         throw new Error("badContext");
@@ -22,12 +24,68 @@ const Menu: React.FC<IMenu> = () => {
     const { totalSum } = getTotalOrdersValues(order);
 
 
-    const footerContent = totalSum > 0 ? (
+    let footerContent = <></>;
+
+
+
+    if (currentPlate > 0) {
+        const currentPlateInfo = plates.filter(plate => plate.id === currentPlate)[0];
+        if (currentPlateInfo === undefined) {
+            return null;
+        }
+
+        footerContent = (
+            <div>
+                <Link caption="Назад" action={() => setCurrentPlate(0)} />
+            </div>
+        );
+
+        return (
+            <PageWrapper
+                footerContent={footerContent}
+            >
+                <div className="info-page">
+                    <div className="info-page__row">
+                        <div className="info-page__label">Название:</div>
+                        <div className="info-page__value">{currentPlateInfo.name}</div>
+                    </div>
+                    {
+                        currentPlateInfo.img === "" ? null :
+
+                            <div className="info-page__row">
+                                <div className="info-page__label">Фото:</div>
+                                <div
+                                    className="info-page__img"
+                                    style={{ backgroundImage: `url(${currentPlateInfo.img})` }}
+                                ></div>
+                            </div>
+                    }
+                    {
+                        currentPlateInfo.description === "" ? null :
+                            <div className="info-page__row">
+                                <div className="info-page__label">Описание:</div>
+                                <div className="info-page__value">{currentPlateInfo.description}</div>
+                            </div>
+                    }
+                    <div className="info-page__row info-page__row_row">
+                        <div className="info-page__label">Цена:</div>
+                        <div className="info-page__value">{currentPlateInfo.price}</div>
+                    </div>
+                    <div className="info-page__row info-page__row_row">
+                        <div className="info-page__label">Вес:</div>
+                        <div className="info-page__value">{currentPlateInfo.weight}</div>
+                    </div>
+                </div>
+            </PageWrapper>
+        );
+    }
+
+    footerContent = totalSum > 0 ? (
         <>
             <div className="footer__caption">{`Общая сумма ${totalSum}р.`}</div>
             <Link caption="Далее" action={() => updateCurrentPage(<OrderTable />)} />
         </>
-    ) : null;
+    ) : <></>;
 
     return (
         <PageWrapper
@@ -37,7 +95,7 @@ const Menu: React.FC<IMenu> = () => {
                 {categories.map(category => {
                     const cateoryPlates = plates
                         .filter(plate => plate.category_id === category.id)
-                        .map(plate => <PlateCard key={plate.category_id + "_" + plate.id} info={plate} />);
+                        .map(plate => <PlateCard key={plate.category_id + "_" + plate.id} info={plate} showInfo={setCurrentPlate} />);
                     if (cateoryPlates.length === 0) {
                         return null;
                     }

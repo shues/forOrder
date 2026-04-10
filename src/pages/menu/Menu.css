@@ -1,7 +1,52 @@
-.menu{
+.menu {
     width: 100%;
     height: max-content;
     display: flex;
     flex-direction: column;
     margin-bottom: 20px;
+}
+
+.info-page {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    /* background-color: aqua; */
+}
+
+.info-page__row{
+    display: flex;
+    flex-direction: column;
+    /* background-color: antiquewhite; */
+    justify-content: flex-start;
+    margin: 10px 0;
+}
+
+.info-page__row_row{
+    flex-direction: row;
+    align-items: center;
+}
+
+.info-page__label{
+    width: max-content;
+    /* background-color: aquamarine; */
+    font-size: 20px;
+    font-weight: 600;
+    margin-right: 5px;
+}
+
+.info-page__value{
+    display: flex;
+    justify-content: flex-start;
+    font-size: 20px;
+    font-weight: 400;
+    font-style: italic;
+    margin-top: 5px;
+}
+
+.info-page__img{
+    width: 100%;
+    height: 80vw;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
 }

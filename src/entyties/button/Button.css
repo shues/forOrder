@@ -1,0 +1,9 @@
+.button {
+    padding: 5px 10px;
+    border: 1px solid var(--second-background);
+    border-radius: 5px;
+}
+
+.button_filled {
+    background-color: var(--second-background);
+}

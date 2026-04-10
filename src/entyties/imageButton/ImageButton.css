@@ -1,9 +1,12 @@
 .image-button {
-    border: 2px solid var(--second-background);
-    border-radius: 10px;
     background-position: center;
     background-repeat: no-repeat;
     background-size: contain;
+}
+
+.image-button_bordered {
+    border: 2px solid var(--second-background);
+    border-radius: 10px;
 }
 
 .image-button_normal {
@@ -16,10 +19,36 @@
     height: 20px;
 }
 
+.image-button_user{
+    background-image: url('../../assets/user.svg');
+}
+
 .image-button_add {
     background-image: url('../../assets/plus.svg');
 }
 
 .image-button_remove {
     background-image: url('../../assets/minus.svg');
+}
+
+.image-button_info {
+    background-image: url('../../assets/circle-information.svg');
+}
+
+.image-button_reload {
+    background-image: url('../../assets/refresh-ccw.svg');
+}
+
+.image-button_rolling {
+    animation: 2s linear infinite rotate;
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(-360deg);
+    }
 }

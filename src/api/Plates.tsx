@@ -8,7 +8,7 @@ const Plates = {
 const core = "/plates";
 
 function load(clientId: number, callback: (res: { ok: boolean, data: IPlateInfo[], error: string }) => void) {
-    fetchData("GET", core + "/" + clientId).then(callback);
+    fetchData("GET", core + "/" + clientId).then(callback).catch(err => console.log(err));
 }
 
 export default Plates;

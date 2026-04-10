@@ -37,7 +37,12 @@ export async function fetchData(method: TQueryMethods, url: string, data: string
     }
 
     return fetch(globalServer + url, parameters)
-        .then(res => res.json())
+        .then(res => {
+            if (res.status === 200) {
+                return res.json();
+            }
+            throw new Error("Ошибка сервера " + res.status);
+        })
         .catch(err => serverError(err))
         .finally(() => { })
 }

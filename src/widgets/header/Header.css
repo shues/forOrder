@@ -1,11 +1,12 @@
 .header {
-    width: 100%;
+    width: calc(100% - 40px);
+    padding: 0 20px;
     height: 50px;
     background-color: var(--second-background);
     color: var(--second-color);
     font-size: 30px;
     font-weight: 800;
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
 }

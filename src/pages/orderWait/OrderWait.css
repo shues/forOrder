@@ -1,0 +1,13 @@
+.order-wait{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    height: max-content;
+    font-size: 25px;
+    font-weight: 600;
+}
+
+.order-wait__status{
+    margin: 20px 0;
+}

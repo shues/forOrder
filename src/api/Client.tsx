@@ -8,7 +8,7 @@ const Client = {
 const core = "/clients";
 
 function read(id: number, callback: (res: { ok: boolean, data: IClientInfo, error: string }) => void) {
-    fetchData("GET", core + '/' + id).then(callback);
+    fetchData("GET", core + '/' + id).then(callback).catch(err => console.log(err));
 }
 
 export default Client;

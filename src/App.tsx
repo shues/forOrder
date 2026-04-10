@@ -4,9 +4,7 @@ import Api from './api/Api';
 import type { ICategoryInfo, IClientInfo, IOrderInfo, IPlateInfo } from './types/data';
 import { AppContext } from './contexts/AppContext';
 import Menu from './pages/menu/Menu';
-import type { TDirection, TOrderStatus } from './types/types';
-import { getOrderIdFromLocaleStorage } from './service';
-import OrderWait from './pages/orderWait/OrderWait';
+import type { TDirection, TOrderPayment, TOrderStatus, TOrderTime, TOrderType } from './types/types';
 
 
 function App() {
@@ -16,11 +14,29 @@ function App() {
 
   const [clientInfo, setClientInfo] = React.useState<IClientInfo>({ id: 0, name: "" });
 
-  const [order, setOrder] = React.useState<IOrderInfo>({ id: 0, client_id: 0, number: "", sum: 0, plates: [], status: "init", data: "" });
+  const [order, setOrder] = React.useState<IOrderInfo>(
+    {
+      id: 0,
+      client_id: 0,
+      number: "",
+      sum: 0,
+      plates: [],
+      status: "init",
+      data: "",
+      type: "hall",
+      for_time: "",
+      for_date: "today",
+      sheduled: false,
+      method_of_payment: "cash",
+      bank_of_payment: "sber",
+      phone: "+7(___)___-__-__",
+      address: "",
+      comment: "",
+    });
 
   const [theme, setTheme] = React.useState<string>("");
 
-  const [currentPage, setCurrentPage] = React.useState<ReactNode>(<></>);
+  const [currentPage, setCurrentPage] = React.useState<ReactNode>(<Menu />);
 
   React.useEffect(() => {
     if (document.location.hash !== '') {
@@ -50,25 +66,6 @@ function App() {
     }
   }, [clientInfo])
 
-  React.useEffect(() => {
-    if (categories.length > 0 && plates.length > 0) {
-      const orderId = getOrderIdFromLocaleStorage();
-      console.log(orderId);
-      if (orderId === null || orderId === undefined) {
-        setCurrentPage(<Menu />);
-      } else {
-        Api.Orders.read(parseInt(orderId), res => {
-          if (res.ok) {
-            setOrder(res.data);
-            setCurrentPage(<OrderWait />);
-          }
-        })
-      }
-    }
-  }, [categories, plates]);
-
-
-
   function updateTheme(s: string) {
     setTheme(s);
   }
@@ -80,19 +77,19 @@ function App() {
   function updateOrderPlate(id: number, price: number, direction: TDirection) {
     setOrder(prev => {
       const mass = prev.plates.filter(plate => plate.id === id);
-      console.log(prev, mass);
-
+      // console.log(prev, mass, id, direction);
+      // debugger;
       if (mass.length > 0) {
         return Object.assign({}, prev, {
           plates: prev.plates.map(plate => {
             if (plate.id === id) {
               if (direction === "incr") {
-                return Object.assign({}, plate, { count: ++plate.count });
+                return Object.assign({}, plate, { count: plate.count + 1 });
               }
-              return Object.assign({}, plate, { count: --plate.count });
+              return Object.assign({}, plate, { count: plate.count - 1 });
             }
             return plate;
-          })
+          }).filter(plate => plate.count > 0)
         })
       } else {
         return Object.assign({}, prev, { plates: [...prev.plates, { id, count: 1, price: price }] });
@@ -100,8 +97,8 @@ function App() {
     })
   }
 
-  function updateOrderStatus(status: TOrderStatus) {
-    setOrder(prev => Object.assign({}, prev, { status: status }));
+  function updateOrderProperty(property: string, value: TOrderStatus | TOrderType | TOrderTime | boolean | TOrderPayment) {
+    setOrder(prev => Object.assign({}, prev, { [property]: value }));
   }
 
   function updateOrder(order: IOrderInfo) {
@@ -109,13 +106,30 @@ function App() {
   }
 
   function resetOrder() {
-    setOrder({ id: 0, client_id: 0, number: "", sum: 0, plates: [], status: "init", data: "" });
+    setOrder({
+      id: 0,
+      client_id: 0,
+      number: "",
+      sum: 0,
+      plates: [],
+      status: "init",
+      data: "",
+      type: "hall",
+      for_time: "",
+      for_date: "today",
+      sheduled: false,
+      method_of_payment: "cash",
+      bank_of_payment: "sber",
+      phone: "+7(___)___-__-__",
+      address: "",
+      comment: "",
+    });
   }
 
 
   return (
     <>
-      <AppContext.Provider value={{ theme, clientInfo, order, plates, categories, updateTheme, updateCurrentPage, updateOrderPlate, updateOrderStatus, updateOrder, resetOrder }}>
+      <AppContext.Provider value={{ theme, clientInfo, order, plates, categories, updateTheme, updateCurrentPage, updateOrderPlate, updateOrderProperty, updateOrder, resetOrder }}>
         <div className={'app app_' + clientInfo.id}>
           {currentPage}
         </div>

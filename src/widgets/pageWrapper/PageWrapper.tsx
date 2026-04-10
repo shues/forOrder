@@ -4,11 +4,11 @@ import Footer from "../footer/Footer";
 import Header from "../header/Header";
 import "./PageWrapper.css";
 
-const PageWrapper: React.FC<IPageWrapper> = ({ children, footerContent }) => {
+const PageWrapper: React.FC<IPageWrapper> = ({ children, footerContent, position = "top" }) => {
     return (
         <div className="page-wrapper">
             <Header />
-            <Content>
+            <Content position={position}>
                 {children}
             </Content>
             <Footer>

@@ -1,8 +1,17 @@
-.content{
+.content {
     display: flex;
+    flex-direction: column;
     flex-grow: 1;
     max-height: calc(100dvh - 20px - 100px);
     overflow: scroll;
     background-color: var(--main-background);
     padding: 10px 20px;
+}
+
+.content_top {
+    justify-content: flex-start;
+}
+
+.content_center {
+    justify-content: center;
 }

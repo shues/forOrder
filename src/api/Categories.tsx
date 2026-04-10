@@ -8,7 +8,7 @@ const Categories = {
 const core = "/categories";
 
 function load(clientId: number, callback: (res: { ok: boolean, data: ICategoryInfo[], error: string }) => void) {
-    fetchData("GET", core + "/" + clientId).then(callback);
+    fetchData("GET", core + "/" + clientId).then(callback).catch(err => console.log(err));
 }
 
 export default Categories;

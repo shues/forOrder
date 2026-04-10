@@ -2,12 +2,11 @@ import React from "react";
 import "./OrderTable.css";
 import { AppContext } from "../../contexts/AppContext";
 import PageWrapper from "../../widgets/pageWrapper/PageWrapper";
-import { getTotalOrdersValues, saveOrderIdToLocaleStorage } from "../../service";
+import { getTotalOrdersValues } from "../../service";
 import ImageButton from "../../entyties/imageButton/ImageButton";
 import Link from "../../entyties/link/Link";
 import Menu from "../menu/Menu";
-import OrderWait from "../orderWait/OrderWait";
-import Api from "../../api/Api";
+import OrdefPreferences from "../orderPreferences/OrderPreferences";
 
 const OrderTable: React.FC = () => {
 
@@ -16,35 +15,17 @@ const OrderTable: React.FC = () => {
         throw new Error("bedContext");
     }
 
-    console.log(context);
-
-    const { order, plates, updateOrderPlate, updateCurrentPage, updateOrder, clientInfo } = context;
+    const { order, plates, updateOrderPlate, updateCurrentPage } = context;
 
     const { totalCount, totalSum, selectedPlates } = getTotalOrdersValues(order);
-
-    console.log(totalCount, totalSum);
-
-    function saveOrder() {
-        const newOrder = Object.assign({}, order, { sum: totalSum, client_id: clientInfo.id });
-        Api.Orders.create(newOrder, res => {
-            if (res.ok) {
-                saveOrderIdToLocaleStorage(res.data.id);
-                updateOrder(res.data);
-                updateCurrentPage(<OrderWait />);
-            }
-        })
-    }
 
     const footerContent = (
         <>
             <Link caption="Назад" action={() => updateCurrentPage(<Menu />)} />
-            <Link caption="Готово" action={saveOrder} disabled={totalCount === 0} />
+            <Link caption="Далее" action={() => updateCurrentPage(<OrdefPreferences />)} disabled={totalCount === 0} />
         </>
     );
 
-    // if (totalCount === 0) {
-    //     updateCurrentPage(<Menu />);
-    // }
 
     return (
         <PageWrapper
