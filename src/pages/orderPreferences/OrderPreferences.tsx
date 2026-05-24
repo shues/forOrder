@@ -8,10 +8,13 @@ import OrderWait from "../orderWait/OrderWait";
 import PageWrapper from "../../widgets/pageWrapper/PageWrapper";
 import OrderTable from "../orderTable/OrderTable";
 import Button from "../../entyties/button/Button";
+import ButtonSet from "../../entyties/buttonSet/ButtonSet";
 
 const OrderPreferences: React.FC = () => {
 
     const [agreeForPersonalData, setAgreeForPersonalData] = React.useState<boolean>(false);
+
+    const [phone, setPhone] = React.useState<string>("+7(___)___-__-__");
 
     const context = React.useContext(AppContext);
 
@@ -24,7 +27,8 @@ const OrderPreferences: React.FC = () => {
     const { totalSum } = getTotalOrdersValues(order);
 
     function saveOrder() {
-        const newOrder = Object.assign({}, order, { sum: totalSum, client_id: clientInfo.id });
+        const newPhoneNumber = order.type === "delivery" ? phone : "";
+        const newOrder = Object.assign({}, order, { sum: totalSum, client_id: clientInfo.id, phone: newPhoneNumber });
 
         Api.Orders.create(newOrder, res => {
             if (res.ok) {
@@ -80,7 +84,7 @@ const OrderPreferences: React.FC = () => {
     function formatPhoneNumber(e: React.KeyboardEvent) {
         e.stopPropagation();
         const key = e.key;
-        let res: string = order.phone;
+        let res: string = phone;
 
         if (["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "Backspace"].indexOf(key) === -1) {
             return;
@@ -104,24 +108,24 @@ const OrderPreferences: React.FC = () => {
         }
 
 
-        updateOrderProperty("phone", res);
+        setPhone(res);
     }
 
     return (
         <PageWrapper
             footerContent={footerContent}
         >
-            <div className="button-set">
+            <ButtonSet>
                 <Button caption="В зале" action={() => updateOrderProperty("type", "hall")} filled={order.type === "hall"} />
                 <Button caption="С собой" action={() => updateOrderProperty("type", "togo")} filled={order.type === "togo"} />
                 <Button caption="Доставка" action={setDelivery} filled={order.type === "delivery"} />
-            </div>
+            </ButtonSet>
             {
                 (order.type === "hall" || order.type === "togo") ?
-                    <div className="button-set">
+                    <ButtonSet>
                         <Button caption="Сейчас" action={abortSheduled} filled={!order.sheduled} />
                         <Button caption="Ко времени" action={() => updateOrderProperty("sheduled", true)} filled={order.sheduled} />
-                    </div> : null
+                    </ButtonSet> : null
             }
             {
                 order.sheduled ?
@@ -146,29 +150,22 @@ const OrderPreferences: React.FC = () => {
                 order.type === "delivery" ?
                     <div className="field-set field-set_column">
                         <textarea className="property-field" placeholder="Адрес доставки" value={order.address} onChange={e => updateOrderProperty("address", e.target.value)} ></textarea>
-                        <input className="property-field property-field_tel" type="tel" placeholder="телефон" value={order.phone} onKeyDown={formatPhoneNumber} onChange={() => { }} />
+                        <input className="property-field property-field_tel" type="tel" placeholder="телефон" value={phone} onKeyDown={formatPhoneNumber} onChange={() => { }} />
                         {
-                            order.phone === "+7(___)___-__-__" ? null :
+                            phone === "+7(___)___-__-__" ? null :
                                 <div className="field-set__row" onClick={() => setAgreeForPersonalData(prev => !prev)}>
                                     <input type="checkbox" className="property-field" checked={agreeForPersonalData} onChange={() => { }} />
                                     <div className="field-set__row-item">
-                                        Даю своё согласие на обработку персональных данных
+                                        Даю своё согласие на обработку персональных данных, мы храним Ваш телефон и адрес только до момента доставки заказа.
                                     </div>
                                 </div>}
                         <textarea className="property-field" placeholder="Комментарий к заказу" value={order.comment} onChange={e => updateOrderProperty("comment", e.target.value)} ></textarea>
                     </div> : null
             }
-            <div className="button-set">
+            <ButtonSet>
                 <Button caption="Оплата наличными" action={() => updateOrderProperty("method_of_payment", "cash")} filled={order.method_of_payment === "cash"} />
-                <Button caption="Перевод" action={() => updateOrderProperty("method_of_payment", "transfer")} filled={order.method_of_payment === "transfer"} />
-            </div>
-            {
-                order.method_of_payment === "transfer" ?
-                    <div className="button-set">
-                        <Button caption="Сбербанк" action={() => updateOrderProperty("bank_of_payment", "sber")} filled={order.bank_of_payment === "sber"} />
-                        <Button caption="Т-банк" action={() => updateOrderProperty("bank_of_payment", "tbank")} filled={order.bank_of_payment === "tbank"} />
-                    </div> : null
-            }
+                <Button caption="Онлайн" action={() => updateOrderProperty("method_of_payment", "transfer")} filled={order.method_of_payment === "transfer"} />
+            </ButtonSet>
         </PageWrapper>
     );
 }

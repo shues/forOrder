@@ -5,6 +5,7 @@ const Orders = {
     create,
     read,
     getStatus,
+    update,
     loadHistory,
 }
 
@@ -20,6 +21,10 @@ function read(id: number, callback: (res: { ok: boolean, data: IOrderInfo, error
 
 function getStatus(id: number, callback: (res: { ok: boolean, data: number, error: string }) => void) {
     fetchData("GET", core + "/status/" + id).then(callback).catch(err => console.log(err));
+}
+
+function update(data: IOrderInfo, callback: (res: { ok: boolean, data: IOrderInfo, error: string }) => void) {
+    fetchData("UPDATE", core, JSON.stringify(data)).then(callback).catch(err => console.log(err));
 }
 
 function loadHistory(ids: number[], callback: (res: { ok: boolean, data: IOrderInfo[], error: string }) => void) {

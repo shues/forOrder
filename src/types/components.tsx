@@ -1,7 +1,7 @@
 import type React from "react";
 import type { ICategoryInfo, IOrderInfo, IPlateInfo } from "./data";
 import type { ReactNode } from "react";
-import type { TImageButton } from "./types";
+import type { TButtonSize, TCaptionSize, TImageButton } from "./types";
 
 export interface IPageWrapper {
     position?: "center" | "top";
@@ -20,6 +20,12 @@ export interface IFooter {
 export interface IContent {
     children: React.ReactNode;
     position: "center" | "top";
+}
+
+export interface IButtonSet {
+    children: React.ReactNode;
+    underline?: boolean;
+    direction?: "row" | "column";
 }
 
 export interface IMenu {
@@ -52,6 +58,7 @@ export interface IButton {
     action: () => void;
     disabled?: boolean;
     border?: boolean;
+    size?: TButtonSize;
 }
 
 export interface IModalWindow {
@@ -65,6 +72,11 @@ export interface ILink {
     disabled?: boolean;
 }
 
-export interface IOrderCard{
+export interface ICaption {
+    value: string;
+    size?: TCaptionSize;
+}
+
+export interface IOrderCard {
     order: IOrderInfo;
 }

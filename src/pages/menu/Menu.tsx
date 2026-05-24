@@ -8,6 +8,7 @@ import PlateCard from "../../entyties/plateCard/PlateCard";
 import OrderTable from "../orderTable/OrderTable";
 import Link from "../../entyties/link/Link";
 import { getTotalOrdersValues } from "../../service";
+import Start from "../start/Start";
 
 const Menu: React.FC<IMenu> = () => {
 
@@ -18,7 +19,7 @@ const Menu: React.FC<IMenu> = () => {
         throw new Error("badContext");
     }
 
-    const { updateCurrentPage, order, plates, categories } = context;
+    const { updateCurrentPage, order, plates, categories, appMode } = context;
 
 
     const { totalSum } = getTotalOrdersValues(order);
@@ -80,12 +81,17 @@ const Menu: React.FC<IMenu> = () => {
         );
     }
 
-    footerContent = totalSum > 0 ? (
+
+    footerContent =
         <>
-            <div className="footer__caption">{`Общая сумма ${totalSum}р.`}</div>
-            <Link caption="Далее" action={() => updateCurrentPage(<OrderTable />)} />
+            <Link caption="Назад" action={() => updateCurrentPage(<Start />)} />
+            {totalSum > 0 ? (<>
+                <div className="footer__caption">{`Общая сумма ${totalSum}р.`}</div>
+                <Link caption="Далее" action={() => updateCurrentPage(<OrderTable />)} />
+            </>
+            ) : <></>}
         </>
-    ) : <></>;
+
 
     return (
         <PageWrapper
@@ -95,6 +101,7 @@ const Menu: React.FC<IMenu> = () => {
                 {categories.map(category => {
                     const cateoryPlates = plates
                         .filter(plate => plate.category_id === category.id)
+                        .filter(plate => plate.is_busines_lunch && appMode === "busines" || !plate.is_busines_lunch && appMode === "regular")
                         .map(plate => <PlateCard key={plate.category_id + "_" + plate.id} info={plate} showInfo={setCurrentPlate} />);
                     if (cateoryPlates.length === 0) {
                         return null;

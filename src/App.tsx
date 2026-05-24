@@ -1,44 +1,58 @@
 import React, { type ReactNode } from 'react'
 import './App.css'
 import Api from './api/Api';
-import type { ICategoryInfo, IClientInfo, IOrderInfo, IPlateInfo } from './types/data';
+import type { ICategoryInfo, IClientInfo, IOrderInfo, IPlateInfo, IStatus } from './types/data';
 import { AppContext } from './contexts/AppContext';
-import Menu from './pages/menu/Menu';
-import type { TDirection, TOrderPayment, TOrderStatus, TOrderTime, TOrderType } from './types/types';
+import { type TAppMode, type TDirection, type TOrderPayment, type TOrderStatus, type TOrderTime, type TOrderType } from './types/types';
+import Start from './pages/start/Start';
 
 
 function App() {
+
+  const initOrder: IOrderInfo = {
+    id: 0,
+    client_id: 0,
+    number: "",
+    sum: 0,
+    plates: [],
+    status: "init",
+    data: "",
+    type: "hall",
+    for_time: "",
+    for_date: "today",
+    sheduled: false,
+    method_of_payment: "cash",
+    status_of_payment: 0,
+    phone: "",
+    address: "",
+    comment: "",
+  }
 
   const [categories, setCatgories] = React.useState<ICategoryInfo[] | []>([]);
   const [plates, setPlates] = React.useState<IPlateInfo[] | []>([]);
 
   const [clientInfo, setClientInfo] = React.useState<IClientInfo>({ id: 0, name: "" });
 
-  const [order, setOrder] = React.useState<IOrderInfo>(
-    {
-      id: 0,
-      client_id: 0,
-      number: "",
-      sum: 0,
-      plates: [],
-      status: "init",
-      data: "",
-      type: "hall",
-      for_time: "",
-      for_date: "today",
-      sheduled: false,
-      method_of_payment: "cash",
-      bank_of_payment: "sber",
-      phone: "+7(___)___-__-__",
-      address: "",
-      comment: "",
-    });
+  const [order, setOrder] = React.useState<IOrderInfo>(initOrder);
 
   const [theme, setTheme] = React.useState<string>("");
 
-  const [currentPage, setCurrentPage] = React.useState<ReactNode>(<Menu />);
+  const [currentPage, setCurrentPage] = React.useState<ReactNode>(<Start />);
+
+  const [appMode, setAppMode] = React.useState<TAppMode>("init");
+
+  const [statuses, setStatuses] = React.useState<IStatus[] | []>([])
 
   React.useEffect(() => {
+
+    Api.Statuses.load(res => {
+      if (res.ok) {
+        setStatuses(res.data);
+      } else {
+        throw new Error(res.error);
+      }
+    })
+
     if (document.location.hash !== '') {
       const hash = parseInt(document.location.hash.substring(1));
       if (!isNaN(hash)) {
@@ -65,6 +79,9 @@ function App() {
       });
     }
   }, [clientInfo])
+
+
+
 
   function updateTheme(s: string) {
     setTheme(s);
@@ -106,30 +123,17 @@ function App() {
   }
 
   function resetOrder() {
-    setOrder({
-      id: 0,
-      client_id: 0,
-      number: "",
-      sum: 0,
-      plates: [],
-      status: "init",
-      data: "",
-      type: "hall",
-      for_time: "",
-      for_date: "today",
-      sheduled: false,
-      method_of_payment: "cash",
-      bank_of_payment: "sber",
-      phone: "+7(___)___-__-__",
-      address: "",
-      comment: "",
-    });
+    setOrder(initOrder);
+  }
+
+  function updateAppMode(m: TAppMode) {
+    setAppMode(m);
   }
 
 
   return (
     <>
-      <AppContext.Provider value={{ theme, clientInfo, order, plates, categories, updateTheme, updateCurrentPage, updateOrderPlate, updateOrderProperty, updateOrder, resetOrder }}>
+      <AppContext.Provider value={{ theme, clientInfo, order, plates, categories, appMode, statuses, updateTheme, updateCurrentPage, updateOrderPlate, updateOrderProperty, updateOrder, resetOrder, updateAppMode }}>
         <div className={'app app_' + clientInfo.id}>
           {currentPage}
         </div>

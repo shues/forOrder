@@ -1,0 +1,16 @@
+.button-set {
+    display: flex;
+    width: 100%;
+    justify-content: space-around;
+    font-size: 20px;
+    font-weight: 600;
+    padding: 20px 0;
+}
+
+.button-set_underline{
+    border-bottom: 2px solid var(--second-background);
+}
+
+.button-set_column{
+    flex-direction: column;
+}

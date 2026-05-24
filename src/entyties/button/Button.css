@@ -7,3 +7,10 @@
 .button_filled {
     background-color: var(--second-background);
 }
+
+
+.button_big{
+    margin: 20px;
+    padding: 10px;
+    font-size: 25px;
+}

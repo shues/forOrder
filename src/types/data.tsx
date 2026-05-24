@@ -1,4 +1,4 @@
-import type { TOrderPayment, TOrderPaymentBank, TOrderPlate, TOrderStatus, TOrderTime, TOrderType, TQueryMethods } from "./types";
+import type { TOrderPayment, TOrderPlate, TOrderStatus, TOrderTime, TOrderType, TQueryMethods } from "./types";
 
 interface IHeaders {
     [header: string]: string;
@@ -45,11 +45,16 @@ export interface IOrderInfo {
     address: string;   // Адрес куда доставить
     phone: string;  // Телефон заказчика для связи
     method_of_payment: TOrderPayment;   //Способ оплаты
-    bank_of_payment: TOrderPaymentBank;   //Банк оплаты
+    status_of_payment: number; // оплачен ли заказ
     comment: string;
 }
 
 export interface IClientInfo {
+    id: number;
+    name: string;
+}
+
+export interface IStatus {
     id: number;
     name: string;
 }

@@ -1,12 +1,10 @@
 .plate-card {
     width: calc(100% - 20px);
     margin: 10px 0;
-    /* border: 2px solid var(--second-background); */
     border-radius: 5px;
     padding: 10px;
     display: flex;
     flex-direction: column;
-    /* box-shadow: 0px 5px 10px 0px var(--second-background); */
 }
 
 .plate-card__info {
@@ -14,7 +12,7 @@
     flex-direction: row;
     border-bottom: 3px solid var(--second-background);
     margin-bottom: 10px;
-    /* flex-grow: 1; */
+    align-items: center;
 }
 
 .plate-card__name {
@@ -22,14 +20,14 @@
     font-size: 20px;
     font-weight: 600;
     text-align: left;
-    /* margin-bottom: 10px; */
-    /* text-decoration: underline; */
+    /* display: flex; */
+    flex-grow: 1;
     width: max-content;
-    max-width: 266px;
-    white-space: nowrap;
+    /* max-width: 266px; */
+    /* white-space: nowrap; */
     overflow: hidden;
-    text-overflow: ellipsis;
-    /* background-color: aqua; */
+    /* text-overflow: ellipsis; */
+    
 }
 
 .plate-card__name::first-letter {
@@ -39,8 +37,6 @@
 .plate-card__middle-info {
     display: flex;
     flex-grow: 1;
-    /* height: 90%; */
-    /* border-bottom: 2px dashed var(--main-color); */
 }
 
 .plate-card__img {
@@ -49,13 +45,13 @@
     background-repeat: no-repeat;
     background-position: center;
     background-size: contain;
-    /* background-color: aqua; */
 }
 
 .plate-card__price {
-    /* flex-grow: 1; */
+    display: flex;
     font-size: 20px;
     font-weight: 600;
+    margin-left: 20px;
 }
 
 .plate-card__order {

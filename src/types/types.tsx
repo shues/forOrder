@@ -10,8 +10,12 @@ export type TOrderTime = "now" | string;
 
 export type TOrderPayment = "cash" | "transfer";
 
-export type TOrderPaymentBank = "tbank" | "sber";
-
 export type TDirection = "incr" | "decr";
 
 export type TImageButton = "add" | "remove" | "info" | "reload" | "user";
+
+export type TAppMode = "regular" | "busines" | "init";
+
+export type TButtonSize = "normal" | "big";
+
+export type TCaptionSize = "small" | "normal" | "big";

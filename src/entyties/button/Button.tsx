@@ -1,7 +1,7 @@
 import type { IButton } from "../../types/components";
 import "./Button.css";
 
-const Button: React.FC<IButton> = ({ filled = false, caption, action, disabled = false, border = true }) => {
+const Button: React.FC<IButton> = ({ filled = false, caption, action, disabled = false, border = true, size = "normal" }) => {
 
     function hendleClick(e: React.MouseEvent) {
         e.stopPropagation();
@@ -12,7 +12,7 @@ const Button: React.FC<IButton> = ({ filled = false, caption, action, disabled =
     }
 
     return (
-        <div className={`button button_${filled ? "filled" : "blank"} button_${border ? "border" : "no-border"}`} onClick={hendleClick}>
+        <div className={`button button_${filled ? "filled" : "blank"} button_${border ? "border" : "no-border"} button_${size}`} onClick={hendleClick}>
             {caption}
         </div>
     );

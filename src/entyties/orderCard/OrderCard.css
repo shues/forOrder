@@ -1,0 +1,4 @@
+.order-card__info{
+    display: flex;
+    flex-direction: column;
+}

@@ -6,8 +6,8 @@ import { getOrdersIdFromLocaleStorage } from "../../service";
 import type { IOrderInfo } from "../../types/data";
 import Link from "../../entyties/link/Link";
 import { AppContext } from "../../contexts/AppContext";
-import Menu from "../menu/Menu";
 import OrderCard from "../../entyties/orderCard/OrderCard";
+import Start from "../start/Start";
 
 
 const OrderHistory: React.FC = () => {
@@ -34,7 +34,7 @@ const OrderHistory: React.FC = () => {
     const orderList = orders.sort((a, b) => b.id - a.id).map(order => <OrderCard key={order.id} order={order} />);
 
     return (
-        <PageWrapper footerContent={<Link caption="Назад" action={() => updateCurrentPage(<Menu />)} />} >
+        <PageWrapper footerContent={<Link caption="Назад" action={() => updateCurrentPage(<Start />)} />} >
             {orderList}
         </PageWrapper>
     )

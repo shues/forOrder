@@ -4,7 +4,9 @@ import ImageButton from "../imageButton/ImageButton";
 import "./PlateCard.css";
 import { AppContext } from "../../contexts/AppContext";
 
-const PlateCard: React.FC<IPlateCard> = ({ info, showInfo }) => {
+const PlateCard: React.FC<IPlateCard> = ({ info }) => {
+
+    const [opened, setOpened] = React.useState<boolean>(false);
 
     const context = React.useContext(AppContext);
 
@@ -20,29 +22,28 @@ const PlateCard: React.FC<IPlateCard> = ({ info, showInfo }) => {
         counter = counterMass[0].count;
     }
 
-    const name = info.is_busines_lunch ? info.name + " $" : info.name;
 
-
-    function selectPlate() {
-        if (counter === 0) {
-            updateOrderPlate(info.id, info.price, "incr");
-        }
+    function openPlate() {
+        setOpened(prev => {
+            if (counter === 0) {
+                return !prev;
+            }
+            return prev;
+        });
     }
 
     return (
         <>
-            <div className="plate-card" onClick={selectPlate}>
+            <div className="plate-card" onClick={openPlate}>
                 <div className="plate-card__info">
                     <div className="plate-card__name">
-                        {name}
+                        {info.name}
                     </div>
-                    <div className="plate-card__middle-info">
-                        <ImageButton type="info" action={() => showInfo(info.id)} size="small" border={false} ml={5} />
-                    </div>
+
                     <div className="plate-card__price">{info.price}р.</div>
                 </div>
                 {
-                    counter > 0 ?
+                    (counter > 0 || opened) ?
                         <div className="plate-card__order">
                             <div className="plate-card__counter">{counter}</div>
                             <ImageButton type="remove" action={() => updateOrderPlate(info.id, info.price, "decr")} disabled={counter === 0} mr={10} />

@@ -4,6 +4,7 @@ import Categories from "./Categories";
 import Client from "./Client";
 import Orders from "./Orders";
 import Plates from "./Plates";
+import Statuses from "./Statuses";
 
 const globalServer = import.meta.env.VITE_GLOBAL_SERVER;
 
@@ -12,6 +13,7 @@ const Api = {
     Plates,
     Client,
     Orders,
+    Statuses,
 };
 
 export async function fetchData(method: TQueryMethods, url: string, data: string = "") {
